@@ -146,7 +146,7 @@ reasons.forEach((wish, index) => {
   card.innerHTML = `<strong>Wish ${index + 1}</strong><p>Tap to reveal</p>`;
   card.addEventListener('click', () => {
     card.classList.add('open');
-    card.innerHTML = `<strong>Wish number ${index + 1}</strong><p>${wish}</p>`;
+    card.innerHTML = `<strong>Wish number ${index + 1}</strong><p>${words}</p>`;
   });
   grid.appendChild(card);
 });
