@@ -140,7 +140,7 @@ $('.voice-note').addEventListener('click', () => {
 });
 
 const grid = $('#reasonsGrid');
-reasons.forEach((wish, index) => {
+reasons.forEach((words, index) => {
   const card = document.createElement('button');
   card.className = 'reason-card';
   card.innerHTML = `<strong>Wish ${index + 1}</strong><p>Tap to reveal</p>`;
