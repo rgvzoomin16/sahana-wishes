@@ -139,17 +139,27 @@ $('.voice-note').addEventListener('click', () => {
   showToast('A little reminder: I hope 2027 treats you beautifully, Sahana. ❤️');
 });
 
+
 const grid = $('#reasonsGrid');
+
 reasons.forEach((words, index) => {
   const card = document.createElement('button');
   card.className = 'reason-card';
-  card.innerHTML = `<strong>words ${index + 1}</strong><p>Tap to reveal</p>`;
+
+  card.innerHTML = `<strong>Wish ${index + 1}</strong><p>Tap to reveal</p>`;
+
   card.addEventListener('click', () => {
     card.classList.add('open');
-    card.innerHTML = `<strong>Wish number ${index + 1}</strong><p>${words}</p>`;
+
+    card.innerHTML = `
+      <strong>Wish number ${index + 1}</strong>
+      <p>${words}</p>
+    `;
   });
+
   grid.appendChild(card);
 });
+
 
 document.querySelectorAll('.leaf').forEach((leaf) => {
   leaf.addEventListener('click', () => {
