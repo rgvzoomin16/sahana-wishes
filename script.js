@@ -143,7 +143,7 @@ const grid = $('#reasonsGrid');
 reasons.forEach((words, index) => {
   const card = document.createElement('button');
   card.className = 'reason-card';
-  card.innerHTML = `<strong>Wish ${index + 1}</strong><p>Tap to reveal</p>`;
+  card.innerHTML = `<strong>words ${index + 1}</strong><p>Tap to reveal</p>`;
   card.addEventListener('click', () => {
     card.classList.add('open');
     card.innerHTML = `<strong>Wish number ${index + 1}</strong><p>${words}</p>`;
