@@ -143,30 +143,32 @@ $('#themeToggle').addEventListener('click', () => {
   $('#themeToggle').textContent = document.body.classList.contains('dark') ? '☀' : '☾';
 });
 
-let audioContext;
-$('#musicToggle').addEventListener('click', async () => {
-  const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  if (!AudioEngine) {
-    showToast('Your browser does not support the celebration melody.');
-    return;
-  }
-  audioContext = audioContext || new AudioEngine();
-  if (audioContext.state === 'suspended') await audioContext.resume();
-  // A short, original sequence of gentle celebratory notes.
-  [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => {
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime + index * 0.22;
-    osc.type = 'sine';
-    osc.frequency.value = frequency;
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.055, start + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
-    osc.connect(gain).connect(audioContext.destination);
-    osc.start(start);
-    osc.stop(start + 0.45);
-  });
-  showToast('A little New Year melody for Sahana 🎵');
+const music = document.getElementById('backgroundMusic');
+const musicButton = document.getElementById('musicToggle');
+
+music.volume = 0.35;
+
+window.addEventListener('load', async () => {
+    try {
+        await music.play();
+        musicButton.innerHTML = '<span></span> Music On';
+    } catch (error) {
+        musicButton.innerHTML = '♫ Play Music';
+    }
+});
+
+musicButton.addEventListener('click', async () => {
+    if (music.paused) {
+        try {
+            await music.play();
+            musicButton.innerHTML = '<span></span> Music On';
+        } catch (error) {
+            showToast('Unable to play music. Please try again.');
+        }
+    } else {
+        music.pause();
+        musicButton.innerHTML = '♫ Play Music';
+    }
 });
 
 $('#firstSurprise').addEventListener('click', () => {
